@@ -4,14 +4,24 @@ if (language) {
   const menu = document.querySelector('#menu');
   const header = document.querySelector('.site-header');
   const nav = document.querySelector('#navigation');
-  const compact = matchMedia('(max-width: 960px)');
   function setMenu(open) {
-    menu.hidden = !compact.matches;
     menu.setAttribute('aria-expanded', String(open));
-    nav.hidden = compact.matches && !open;
+    nav.hidden = !menu.hidden && !open;
   }
-  setMenu(false);
-  compact.addEventListener('change', () => setMenu(false));
+  function fitNavigation() {
+    const open = menu.getAttribute('aria-expanded') === 'true';
+    let compact = window.innerWidth <= 960;
+    if (!compact) {
+      // Measure the full row at the user's font size before deciding to collapse it.
+      header.classList.remove('compact');
+      menu.hidden = true;
+      nav.hidden = false;
+      compact = nav.scrollWidth > nav.clientWidth;
+    }
+    header.classList.toggle('compact', compact);
+    menu.hidden = !compact;
+    setMenu(compact && open);
+  }
   menu.addEventListener('click', () => {
     setMenu(nav.hidden);
     if (!nav.hidden) nav.querySelector('a').focus({ preventScroll: true });
@@ -41,10 +51,14 @@ if (language) {
     for (const element of translations) {
       element.textContent = english ? element.dataset.en : element.dataset.zh;
     }
+    fitNavigation();
   }
 
   language.hidden = false;
   setLanguage(new URLSearchParams(location.search).get('lang') === 'en');
+  const headerResize = new ResizeObserver(fitNavigation);
+  headerResize.observe(header);
+  headerResize.observe(header.querySelector('.brand'));
   language.addEventListener('click', () => {
     const english = document.documentElement.lang !== 'en';
     setLanguage(english);

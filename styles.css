@@ -110,9 +110,32 @@ svg, .icon { width: 1.15em; height: 1.15em; flex: none; vertical-align: middle; 
   --display: Georgia, 'Times New Roman', 'Songti SC', serif;
   --bar: 66px;
 }
+#top .site-header { white-space: nowrap; flex-wrap: nowrap; }
 #top .brand { color: var(--ink); font: 700 1.35rem/1.2 var(--display); }
 #top .brand .icon { width: 23px; height: 23px; }
-#top .nav { gap: 21px; font-size: 0.92rem; }
+#top .nav { font-size: 0.92rem; }
+#top .site-header:not(.compact) .nav {
+  flex: 0 1 46rem;
+  min-width: 0;
+  margin-left: 20px;
+  justify-content: space-between;
+  gap: 12px;
+}
+#top .compact .nav:not([hidden]) {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: auto;
+  max-height: calc(100dvh - var(--bar));
+  overflow-y: auto;
+  padding: 10px var(--gutter) 16px;
+  gap: 0 12px;
+  background: white;
+  box-shadow: 0 12px 18px #192a3c14;
+  border-bottom: 1px solid var(--line);
+}
+#top .compact .nav a { justify-content: center; height: 44px; }
 #top .nav a[aria-current]::after { bottom: 0; background: #1474b9; }
 #menu { border: none; background: none; padding: 10px; font-size: 19px; cursor: pointer; }
 #menu .icon { --icon: url('./assets/icons/menu.svg'); }
@@ -310,28 +333,13 @@ svg, .icon { width: 1.15em; height: 1.15em; flex: none; vertical-align: middle; 
 }
 
 @media (max-width: 1090px) {
-  #top .nav { gap: 14px; font-size: 0.88rem; }
+  #top .nav { font-size: 0.88rem; }
   #top .brand { font-size: 1.24rem; }
   .layout { gap: 38px; grid-template-columns: 215px minmax(0, 1fr); }
 }
 @media (max-width: 960px) {
   :root { --gutter: 24px; }
   #top { --bar: 58px; }
-  #top .nav:not([hidden]) {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    height: auto;
-    padding: 10px var(--gutter) 16px;
-    gap: 0 12px;
-    background: white;
-    box-shadow: 0 12px 18px #192a3c14;
-    border-bottom: 1px solid var(--line);
-  }
-  #top .nav a { justify-content: center; height: 44px; }
   #menu { margin-left: 6px; margin-right: -10px; }
   #language { margin-left: 14px; padding-inline: 10px; height: 44px; border-left: 0; }
   .layout { grid-template-columns: 200px minmax(0, 1fr); gap: 30px; }
@@ -342,6 +350,7 @@ svg, .icon { width: 1.15em; height: 1.15em; flex: none; vertical-align: middle; 
 }
 @media (max-width: 760px) {
   :root { --gutter: 20px; --bar: 54px; }
+  #top .compact .nav:not([hidden]) { grid-template-columns: repeat(2, 1fr); }
   .layout { grid-template-columns: 1fr; gap: 26px; padding-top: 24px; }
   .profile { position: static; display: grid; grid-template-columns: 106px 1fr; gap: 14px 20px; align-items: center; }
   .avatar { margin: 0; width: 106px; }
@@ -365,7 +374,6 @@ svg, .icon { width: 1.15em; height: 1.15em; flex: none; vertical-align: middle; 
   .nav { width: 100%; order: 1; height: 40px; gap: 6px; justify-content: space-between; }
 }
 @media (max-width: 640px) {
-  #top .nav:not([hidden]) { grid-template-columns: repeat(2, 1fr); }
   .interests { grid-template-columns: 1fr; gap: 2px; }
   .interests dt:not(:first-child) { margin-top: 10px; }
   .profile-links { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; font-size: 0.83rem; }
@@ -392,7 +400,9 @@ svg, .icon { width: 1.15em; height: 1.15em; flex: none; vertical-align: middle; 
   .education h3 { font-size: 1.02rem; }
 }
 @media (max-width: 370px) {
-  #top .nav { gap: 0 6px; font-size: 0.8rem; }
+  #top .nav { font-size: 0.8rem; }
+  #top .brand { font-size: 1.08rem; }
+  #language { margin-left: 4px; padding-inline: 4px; }
   :root { --gutter: 14px; }
   .nav, .profile-links { font-size: 0.78rem; }
   .profile-links { column-gap: 8px; }
