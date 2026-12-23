@@ -1,97 +1,99 @@
-const canvas = document.getElementById("point-cloud");
-const ctx = canvas.getContext("2d");
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const language = document.querySelector('#language');
 
-let width = 0;
-let height = 0;
-let deviceRatio = 1;
-let points = [];
-let frame = 0;
-let mouse = { x: 0.5, y: 0.5 };
-
-function resizeCanvas() {
-  width = window.innerWidth;
-  height = window.innerHeight;
-  deviceRatio = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.floor(width * deviceRatio);
-  canvas.height = Math.floor(height * deviceRatio);
-  canvas.style.width = `${width}px`;
-  canvas.style.height = `${height}px`;
-  ctx.setTransform(deviceRatio, 0, 0, deviceRatio, 0, 0);
-  buildPointCloud();
-}
-
-function buildPointCloud() {
-  const count = Math.max(90, Math.min(180, Math.floor((width * height) / 8200)));
-  points = Array.from({ length: count }, (_, index) => {
-    const band = index / count;
-    return {
-      x: Math.random() * width,
-      y: Math.random() * height,
-      z: 0.4 + Math.random() * 1.6,
-      phase: Math.random() * Math.PI * 2,
-      band,
-    };
+if (language) {
+  const menu = document.querySelector('#menu');
+  const header = document.querySelector('.site-header');
+  const nav = document.querySelector('#navigation');
+  const compact = matchMedia('(max-width: 960px)');
+  function setMenu(open) {
+    menu.hidden = !compact.matches;
+    menu.setAttribute('aria-expanded', String(open));
+    nav.hidden = compact.matches && !open;
+  }
+  setMenu(false);
+  compact.addEventListener('change', () => setMenu(false));
+  menu.addEventListener('click', () => {
+    setMenu(nav.hidden);
+    if (!nav.hidden) nav.querySelector('a').focus({ preventScroll: true });
   });
-}
+  document.addEventListener('click', event => {
+    if (!menu.hidden && !menu.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('focusin', event => {
+    if (!menu.hidden && !header.contains(event.target)) setMenu(false);
+  });
+  header.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !menu.hidden && !nav.hidden) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
 
-function draw() {
-  ctx.clearRect(0, 0, width, height);
-  ctx.lineWidth = 1;
+  const translations = document.querySelectorAll('[data-en]');
+  for (const element of translations) element.dataset.zh = element.textContent;
 
-  const motion = prefersReducedMotion.matches ? 0 : frame * 0.006;
-  const mx = (mouse.x - 0.5) * 34;
-  const my = (mouse.y - 0.5) * 24;
-
-  for (let i = 0; i < points.length; i += 1) {
-    const p = points[i];
-    const wave = Math.sin(motion + p.phase) * 16 * p.z;
-    const x = p.x + wave + mx * p.z;
-    const y = p.y + Math.cos(motion * 0.85 + p.phase) * 10 * p.z + my * p.z;
-
-    ctx.beginPath();
-    ctx.fillStyle = p.band > 0.68 ? "rgba(180, 83, 9, 0.42)" : "rgba(15, 118, 110, 0.38)";
-    ctx.arc(x, y, 1.8 + p.z * 0.9, 0, Math.PI * 2);
-    ctx.fill();
-
-    for (let j = i + 1; j < points.length; j += 1) {
-      const q = points[j];
-      const qWave = Math.sin(motion + q.phase) * 16 * q.z;
-      const qx = q.x + qWave + mx * q.z;
-      const qy = q.y + Math.cos(motion * 0.85 + q.phase) * 10 * q.z + my * q.z;
-      const dx = x - qx;
-      const dy = y - qy;
-      const distance = Math.sqrt(dx * dx + dy * dy);
-
-      if (distance < 96) {
-        ctx.beginPath();
-        ctx.strokeStyle = `rgba(32, 33, 36, ${0.12 * (1 - distance / 96)})`;
-        ctx.moveTo(x, y);
-        ctx.lineTo(qx, qy);
-        ctx.stroke();
-      }
+  function setLanguage(english) {
+    document.documentElement.lang = english ? 'en' : 'zh-CN';
+    language.title = english ? '切换至中文' : 'Switch to English';
+    menu.title = english ? 'Menu' : '导航菜单';
+    menu.setAttribute('aria-label', menu.title);
+    language.querySelector('span').textContent = english ? '中文' : 'EN';
+    for (const element of translations) {
+      element.textContent = english ? element.dataset.en : element.dataset.zh;
     }
   }
 
-  frame += 1;
-  requestAnimationFrame(draw);
+  language.hidden = false;
+  setLanguage(new URLSearchParams(location.search).get('lang') === 'en');
+  language.addEventListener('click', () => {
+    const english = document.documentElement.lang !== 'en';
+    setLanguage(english);
+    const url = new URL(location.href);
+    if (english) url.searchParams.set('lang', 'en');
+    else url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+    highlightSection();
+  });
+
+  const links = [...document.querySelectorAll('.nav a')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  function highlightSection() {
+    const threshold = header.offsetHeight + 60;
+    let current = sections.findLastIndex(section => section.getBoundingClientRect().top <= threshold);
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+      // The last sections can be shorter than the viewport.
+      const target = links.findIndex(link => link.hash === location.hash);
+      current = target > 0 && sections[target].getBoundingClientRect().top >= 0 ? target : links.length - 1;
+    }
+    links.forEach((link, index) => {
+      if (index === Math.max(0, current)) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', highlightSection, { passive: true });
+  window.addEventListener('resize', highlightSection);
+  window.addEventListener('hashchange', highlightSection);
+  highlightSection();
+} else {
+  // The note exporter places Projects before Blog in its navigation.
+  const projects = document.querySelector('.nav a[href$="#projects"]');
+  const blog = document.querySelector('.nav a:not([href*="#"])');
+  if (projects && blog) {
+    projects.before(blog);
+    blog.setAttribute('aria-current', 'location');
+  }
+  const cover = document.querySelector('.article-cover img');
+  const openingImage = document.querySelector('.article-content > :first-child img');
+  if (cover && cover.src === openingImage?.src) {
+    cover.closest('figure').hidden = true;
+    openingImage.loading = 'eager';
+  }
+  window.lucide?.createIcons();
 }
 
-window.addEventListener("resize", resizeCanvas);
-window.addEventListener("pointermove", (event) => {
-  mouse = {
-    x: event.clientX / Math.max(width, 1),
-    y: event.clientY / Math.max(height, 1),
-  };
-});
-
-resizeCanvas();
-draw();
-
-if (window.lucide) {
-  window.lucide.createIcons({
-    attrs: {
-      "stroke-width": 2,
-    },
-  });
+// Local file previews do not resolve directory indexes like GitHub Pages.
+if (location.protocol === 'file:') {
+  for (const link of document.querySelectorAll('a[href^="."]')) {
+    if (link.pathname.endsWith('/')) link.pathname += 'index.html';
+  }
 }
