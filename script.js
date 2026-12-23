@@ -39,8 +39,8 @@ if (language) {
     }
   });
 
-  const translations = document.querySelectorAll('[data-en]');
-  for (const element of translations) element.dataset.zh = element.textContent;
+  const translations = document.querySelectorAll('[data-zh]');
+  for (const element of translations) element.dataset.en = element.textContent;
 
   function setLanguage(english) {
     document.documentElement.lang = english ? 'en' : 'zh-CN';
@@ -55,7 +55,8 @@ if (language) {
   }
 
   language.hidden = false;
-  setLanguage(new URLSearchParams(location.search).get('lang') === 'en');
+  const requestedLanguage = new URLSearchParams(location.search).get('lang');
+  setLanguage(!/^zh(?:-|$)/i.test(requestedLanguage));
   const headerResize = new ResizeObserver(fitNavigation);
   headerResize.observe(header);
   headerResize.observe(header.querySelector('.brand'));
@@ -63,8 +64,8 @@ if (language) {
     const english = document.documentElement.lang !== 'en';
     setLanguage(english);
     const url = new URL(location.href);
-    if (english) url.searchParams.set('lang', 'en');
-    else url.searchParams.delete('lang');
+    if (english) url.searchParams.delete('lang');
+    else url.searchParams.set('lang', 'zh');
     history.replaceState(null, '', url);
     highlightSection();
   });
