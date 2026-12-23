@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="高博文（Bowen Gao），西北工业大学计算机视觉与机器人研究组（NPU-CVR）硕士研究生。研究方向为三维与四维重建、流式重建。" />
-    <title>Bowen Gao | 3D/4D Reconstruction</title>
+    <meta name="description" content="高博文（Bowen Gao），西北工业大学计算机视觉与机器人研究组（NPU-CVR）硕士研究生。研究具身智能，关注视觉语言模型（VLM）、视觉语言动作模型（VLA）与动作表征空间，曾从事三维重建研究。" />
+    <title>Bowen Gao | Embodied AI &amp; 3D Vision</title>
     <link rel="icon" href="./assets/icons/boxes.svg" />
     <link rel="stylesheet" href="./styles.css" />
     <script defer src="./script.js"></script>
@@ -14,6 +14,7 @@
       <a class="brand" href="#top"><i class="icon boxes" aria-hidden="true"></i>Bowen Gao</a>
       <nav id="navigation" class="nav" aria-label="Main" lang="en">
         <a href="#about" aria-current="location">About</a>
+        <a href="#interests">Interests</a>
         <a href="#publications">Publications</a>
         <a href="#education">Education</a>
         <a href="#experience">Experience</a>
@@ -37,7 +38,7 @@
         <div class="identity">
           <h1>Bowen Gao <span lang="zh-CN">高博文</span></h1>
           <p data-en="Master’s Student">硕士研究生</p>
-          <p>3D/4D Reconstruction</p>
+          <p data-en="Embodied AI · 3D Vision">具身智能 · 三维视觉</p>
           <a class="group-link" href="http://npu-cvr.cn/" title="NPU-CVR · Computer Vision and Robotics Group">
             <img src="./assets/home/npu-cvr.webp" width="100" height="17" alt="NPU-CVR" />
             <i class="icon arrow-up-right" aria-hidden="true"></i>
@@ -64,10 +65,20 @@
           <h2>About Me</h2>
           <p lang="zh-CN">我是<strong>高博文</strong>，西北工业大学<a href="http://npu-cvr.cn/">计算机视觉与机器人研究组（NPU-CVR）</a>的硕士研究生，师从<a href="http://npu-cvr.cn/people/">戴玉超教授</a>。</p>
           <p lang="en">I’m <strong>Bowen Gao</strong>, a master’s student at Northwestern Polytechnical University, advised by <a href="http://npu-cvr.cn/people/">Prof. Yuchao Dai</a> in the <a href="http://npu-cvr.cn/">Computer Vision and Robotics Group (NPU-CVR)</a>.</p>
-          <p lang="zh-CN">我研究<strong>三维与四维重建</strong>。在 <a href="#publications">DP-GS</a> 中，我探索了如何从少量照片合成新视角图像。现在我关注长视频中的<strong>流式重建</strong>，尤其是相机重访同一地点时，如何让新的观测与已有的三维地图保持一致。</p>
-          <p lang="en">I study <strong>3D and 4D reconstruction</strong>. In <a href="#publications">DP-GS</a>, I explored how to synthesize novel views from just a few images. I now work on <strong>streaming reconstruction</strong> from long videos, particularly how to keep a 3D map consistent when the camera revisits a place.</p>
-          <p lang="zh-CN">我也在<a href="./blog/">论文阅读笔记</a>里记录对动态场景、空间记忆和世界模型的思考。</p>
-          <p lang="en">I write <a href="./blog/">reading notes</a> on dynamic scenes, spatial memory and world models.</p>
+          <p lang="zh-CN">我目前研究<strong>具身智能</strong>，关注机器人如何利用空间信息完成抓取和放置。此前，我在 <a href="#publications">DP-GS</a> 中研究如何从少量照片合成新视角图像，也参与了<a href="#streaming">长序列流式三维重建</a>系统的开发。</p>
+          <p lang="en">I study <strong>embodied AI</strong>, focusing on how robots use spatial information to pick up and place objects. My earlier work includes novel view synthesis from sparse images in <a href="#publications">DP-GS</a> and <a href="#streaming">streaming 3D reconstruction</a> from long videos.</p>
+        </section>
+
+        <section id="interests">
+          <h2>Research Interests</h2>
+          <dl class="interests">
+            <dt data-en="Embodied AI">具身智能</dt>
+            <dd data-en="How robots follow language instructions and adjust their actions as a scene changes.">机器人如何根据语言指令选择操作对象，并随场景变化调整动作。</dd>
+            <dt data-en="Action Representations">动作表征</dt>
+            <dd data-en="How spatial relations encoded by vision-language models (VLMs) shape action representations in vision-language-action models (VLAs).">视觉语言模型（VLM）编码的空间关系如何影响视觉语言动作模型（VLA）的动作表征。</dd>
+            <dt data-en="3D Vision">三维视觉</dt>
+            <dd data-en="Reconstructing scene geometry from sparse views and tracking how objects move in 3D over time.">从稀疏视角恢复场景几何，并从视频中追踪物体在三维空间中的运动。</dd>
+          </dl>
         </section>
 
         <section id="publications">
@@ -99,7 +110,7 @@
             <div>
               <h3><a href="https://www.nwpu.edu.cn/" data-en="Northwestern Polytechnical University">西北工业大学</a></h3>
               <a class="school" href="https://dianzi.nwpu.edu.cn/" data-en="School of Electronics and Information">电子信息学院</a>
-              <div class="degree"><span data-en="Master’s student · 3D Vision">硕士研究生 · 三维视觉方向</span><span data-en="2025 – 2028 (expected)">2025 – 2028（预计）</span></div>
+              <div class="degree"><span data-en="Master’s student · NPU-CVR">硕士研究生 · NPU-CVR</span><span data-en="2025 – 2028 (expected)">2025 – 2028（预计）</span></div>
               <div class="degree"><span data-en="B.Eng. in Electronic Information Engineering">工学学士 · 电子信息工程</span><span>2021 – 2025</span></div>
             </div>
           </div>
@@ -108,12 +119,12 @@
         <section id="experience">
           <h2 id="research">Research Experience</h2>
           <article class="experience">
-            <h3 data-en="Streaming 3D Reconstruction">长序列流式三维重建</h3>
-            <p data-en="I helped build and test a streaming reconstruction system, focusing on map consistency over long video sequences.">参与流式重建系统的开发与验证，关注长视频中三维地图的一致性。</p>
+            <h3 data-en="Action Representations in Vision-Language-Action Models">视觉语言动作模型与动作表征空间</h3>
+            <p data-en="I’m investigating what changes in a model’s representations as it learns to act. I evaluate both closed-loop manipulation in simulation and the model’s ability to answer visual questions after adaptation.">我关注模型学习执行动作后，哪些视觉语言表征得以保留，哪些发生了变化。我在仿真中评估机器人的闭环操作表现，也考察模型能否保留原有的视觉问答能力。</p>
           </article>
-          <article class="experience">
-            <h3 data-en="Vision-Language-Action Models">视觉语言动作模型</h3>
-            <p data-en="I studied how changes in visual observations affect the stability of robot actions in simulation.">在仿真环境中研究连续视觉观测的变化如何影响机器人动作的稳定性。</p>
+          <article class="experience" id="streaming">
+            <h3 data-en="Streaming 3D Reconstruction from Long Videos">长序列流式三维重建</h3>
+            <p data-en="I helped build a system that reconstructs a 3D map as video arrives. I worked on aligning local reconstructions across video segments and evaluating camera trajectories. When the camera returned to a familiar location, I examined how accumulated drift could cause two reconstructions of the same scene to fall out of alignment.">我参与开发了流式三维重建系统，随着视频输入逐步扩展三维地图。我的工作包括对齐不同视频片段的局部地图、评估相机轨迹，并分析累积漂移的影响。例如，当相机绕行一圈回到起点时，我会检查同一处场景在地图上是否出现错位。</p>
           </article>
         </section>
 
@@ -174,12 +185,14 @@
         <section id="skills">
           <h2>Skills</h2>
           <dl class="skills">
+            <dt><i class="icon flask-conical" aria-hidden="true"></i><span data-en="Embodied AI">具身智能</span></dt>
+            <dd data-en="Vision-language representation analysis, robot action modeling and closed-loop evaluation in simulation">视觉语言表征分析、机器人动作建模、仿真环境下的闭环评估</dd>
             <dt><i class="icon layers" aria-hidden="true"></i><span data-en="3D Vision">三维视觉</span></dt>
             <dd data-en="Structure from Motion (COLMAP), 3D Gaussian Splatting, point cloud registration (Open3D) and novel view synthesis">运动恢复结构（COLMAP）、3D Gaussian Splatting、点云配准（Open3D）、新视角合成</dd>
             <dt><i class="icon camera" aria-hidden="true"></i><span data-en="Real-Time Vision">实时视觉</span></dt>
             <dd data-en="Stereo calibration, video synchronization, H.264 encoding and RTSP streaming">双目标定、视频同步、H.264 编码、RTSP 视频传输</dd>
             <dt><i class="icon cpu" aria-hidden="true"></i><span data-en="Evaluation">实验评估</span></dt>
-            <dd data-en="Image quality assessment, camera trajectory evaluation and simulation experiments">图像质量评估、相机轨迹评估、仿真实验</dd>
+            <dd data-en="Visual question answering, image quality assessment and camera trajectory evaluation">视觉问答评测、图像质量评估、相机轨迹评估</dd>
             <dt><i class="icon braces" aria-hidden="true"></i><span data-en="Programming">编程与工具</span></dt>
             <dd>Python, C++, C, MATLAB, Git</dd>
           </dl>
@@ -187,7 +200,7 @@
 
         <section id="contact">
           <h2>Contact</h2>
-          <p><span data-en="For questions about my notes or research, email me at ">欢迎交流三维重建研究和论文笔记，邮箱：</span><a href="mailto:gbw@mail.xxx.edu.cn">gbw@mail.xxx.edu.cn</a></p>
+          <p><span data-en="To discuss embodied AI, 3D vision or my reading notes, email me at ">欢迎交流具身智能、三维视觉和论文笔记，邮箱：</span><a href="mailto:gbw@mail.xxx.edu.cn">gbw@mail.xxx.edu.cn</a></p>
         </section>
       </div>
     </main>

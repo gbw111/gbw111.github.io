@@ -167,6 +167,9 @@ svg, .icon { width: 1.15em; height: 1.15em; flex: none; vertical-align: middle; 
 #about strong, #about a[href$='/people/'] { white-space: nowrap; }
 #about a { font-weight: 500; text-decoration: underline; text-decoration-color: #bbd0df; }
 #about a:hover { text-decoration-color: currentColor; }
+.interests { display: grid; grid-template-columns: max-content 1fr; gap: 12px 26px; margin: 0; font-size: 0.96rem; line-height: 1.65; }
+.interests dt { font-weight: 600; color: var(--ink); }
+.interests dd { margin: 0; text-wrap: pretty; }
 .education { display: grid; align-items: start; gap: 20px; grid-template-columns: 78px minmax(0, 1fr); }
 .education img { margin-top: 4px; }
 .education h3 a { color: var(--ink); }
@@ -320,7 +323,7 @@ svg, .icon { width: 1.15em; height: 1.15em; flex: none; vertical-align: middle; 
     left: 0;
     right: 0;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     height: auto;
     padding: 10px var(--gutter) 16px;
     gap: 0 12px;
@@ -362,6 +365,9 @@ svg, .icon { width: 1.15em; height: 1.15em; flex: none; vertical-align: middle; 
   .nav { width: 100%; order: 1; height: 40px; gap: 6px; justify-content: space-between; }
 }
 @media (max-width: 640px) {
+  #top .nav:not([hidden]) { grid-template-columns: repeat(2, 1fr); }
+  .interests { grid-template-columns: 1fr; gap: 2px; }
+  .interests dt:not(:first-child) { margin-top: 10px; }
   .profile-links { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; font-size: 0.83rem; }
   .profile-links .affiliation { grid-column: 1 / -1; }
   .profile-links a[href='#skills'] { display: none; }
